@@ -1,0 +1,318 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* SAAZ Kuwait — master design system primitives (v1.0) */
+@theme {
+  --color-navy-950: #06101c;
+  --color-navy-900: #0b192c;
+  --color-navy-800: #132640;
+  --color-navy-700: #1e385b;
+
+  --color-crimson-600: #a61b23;
+  --color-crimson-500: #c8232c;
+  --color-crimson-400: #e0313a;
+
+  --color-slate-950: #090e16;
+  --color-slate-900: #111827;
+  --color-slate-700: #334155;
+  --color-slate-500: #64748b;
+  --color-slate-400: #94a3b8;
+  --color-slate-300: #cbd5e1;
+  --color-slate-200: #e2e8f0;
+  --color-slate-100: #f1f5f9;
+  --color-slate-50: #f8fafc;
+
+  --color-status-operational: #10b981;
+  --color-status-degraded: #f59e0b;
+  --color-status-critical: #e0313a;
+
+  --ease-precision: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Polarity-aware semantic tokens: flip automatically inside .theme-dark */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-subtle: var(--bg-surface-subtle);
+  --color-ink: var(--text-primary);
+  --color-ink-2: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-hairline: var(--border-hairline);
+  --color-strong: var(--border-strong);
+  --color-signal: var(--accent-primary);
+  --color-signal-hover: var(--accent-hover);
+
+  /* shadcn compatibility */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+:root {
+  color-scheme: light;
+
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f1f5f9;
+  --text-primary: #111827;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border-hairline: rgba(11, 25, 44, 0.12);
+  --border-strong: rgba(11, 25, 44, 0.24);
+  --accent-primary: #c8232c;
+  --accent-hover: #a61b23;
+
+  --glass-bg: rgba(248, 250, 252, 0.82);
+  --glass-border: rgba(11, 25, 44, 0.08);
+  --glass-blur: blur(16px) saturate(180%);
+
+  --shadow-card: 0 4px 20px -2px rgba(6, 16, 28, 0.06), 0 1px 3px rgba(6, 16, 28, 0.04);
+  --shadow-card-hover: 0 12px 28px -4px rgba(6, 16, 28, 0.12), 0 4px 10px -2px rgba(6, 16, 28, 0.06);
+  --shadow-cta: 0 4px 14px 0 rgba(200, 35, 44, 0.28);
+
+  --background: #f8fafc;
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --primary: #c8232c;
+  --primary-foreground: #ffffff;
+  --secondary: #0b192c;
+  --secondary-foreground: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f1f5f9;
+  --accent-foreground: #111827;
+  --destructive: #c8232c;
+  --border: rgba(11, 25, 44, 0.12);
+  --input: rgba(11, 25, 44, 0.24);
+  --ring: #c8232c;
+  --radius: 0.5rem;
+}
+
+.theme-dark {
+  color-scheme: dark;
+  --bg-canvas: #06101c;
+  --bg-surface: #0b192c;
+  --bg-surface-subtle: #132640;
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --accent-primary: #e0313a;
+  --accent-hover: #c8232c;
+
+  --glass-bg: rgba(6, 16, 28, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.09);
+
+  --shadow-card: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 16px 36px -6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(224, 49, 58, 0.35);
+}
+
+@layer base {
+  * {
+    @apply border-hairline outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+  /* Technical Blueprint icon standard: 1.5px stroke, square caps, mitred joins */
+  svg.lucide {
+    stroke-width: 1.5;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+  dialog::backdrop {
+    background: rgb(6 16 28 / 0.78);
+    backdrop-filter: blur(6px);
+  }
+}
+
+@layer components {
+  .container-saaz {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1320px;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 1024px) {
+    .container-saaz {
+      padding-inline: 2rem;
+    }
+  }
+  .section-py {
+    padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  }
+
+  .t-hero {
+    font-size: clamp(2.5rem, 4.5vw + 1rem, 4.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+  .t-h1 {
+    font-size: clamp(2rem, 3vw + 1rem, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+  .t-h2 {
+    font-size: clamp(1.625rem, 2vw + 0.75rem, 2.375rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .t-h3 {
+    font-size: clamp(1.125rem, 0.6vw + 0.9rem, 1.375rem);
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+  }
+  .t-metric {
+    font-family: var(--font-mono);
+    font-size: clamp(2rem, 3vw + 0.5rem, 3rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .saaz-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 280ms var(--ease-precision),
+      box-shadow 280ms var(--ease-precision),
+      border-color 280ms var(--ease-precision);
+  }
+  .theme-dark .saaz-card,
+  .saaz-card.theme-dark {
+    box-shadow:
+      var(--shadow-card),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .saaz-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: var(--accent-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 280ms var(--ease-precision);
+  }
+  .saaz-card-interactive:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--border-strong);
+  }
+  .saaz-card-interactive:hover::before {
+    transform: scaleX(1);
+  }
+
+  .saaz-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    height: 46px;
+    padding: 0 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 180ms var(--ease-precision);
+  }
+  .saaz-btn-sm {
+    height: 40px;
+    padding: 0 1rem;
+  }
+  .saaz-btn-primary {
+    background: var(--accent-primary);
+    color: #ffffff;
+    box-shadow: var(--shadow-cta);
+  }
+  .saaz-btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+  .saaz-btn-primary:active {
+    background: #a61b23;
+    transform: translateY(0);
+  }
+  .saaz-btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+  .saaz-btn-secondary:hover {
+    background: var(--bg-surface-subtle);
+    border-color: var(--text-primary);
+  }
+  .saaz-btn:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+  }
+  .saaz-btn:disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .blueprint-grid {
+    background-image:
+      linear-gradient(var(--border-hairline) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-hairline) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
